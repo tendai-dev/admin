@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "sweetalert2/dist/sweetalert2.min.css";
+
+/* Madera font - loaded from Mukuru components package */
+/* The Mukuru components use Madera as primary font with fallbacks */
+@font-face {
+  font-family: 'Madera';
+  src: url('/fonts/Madera/Monotype-Madera-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Madera';
+  src: url('/fonts/Madera/Monotype-Madera-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Madera';
+  src: url('/fonts/Madera/Monotype-Madera-ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Fix white text visibility in DataTable and other components - Comprehensive overrides */
+/* Table headers - all variations */
+th,
+thead th,
+table th,
+[role="columnheader"],
+[data-part="table"] th,
+[data-part="thead"] th,
+.chakra-table th,
+[class*="table"] th,
+[class*="Table"] th {
+  color: #374151 !important; /* gray.700 */
+  font-weight: 600 !important;
+}
+
+/* Table cells - all variations */
+td,
+tbody td,
+table td,
+[role="cell"],
+[data-part="table"] td,
+[data-part="tbody"] td,
+.chakra-table td,
+[class*="table"] td,
+[class*="Table"] td {
+  color: #1F2937 !important; /* gray.800 */
+}
+
+/* Ensure all text in white backgrounds is visible */
+.bg-white,
+[data-bg="white"],
+[class*="bg-white"],
+[style*="background-color: white"],
+[style*="background-color: #fff"],
+[style*="background-color: #ffffff"],
+[style*="background: white"],
+[style*="background: #fff"],
+[style*="background: #ffffff"] {
+  color: #111827 !important; /* gray.900 */
+}
+
+/* Override any white text colors - make them dark - comprehensive patterns */
+[style*="color: white"],
+[style*="color: #fff"],
+[style*="color: #ffffff"],
+[style*="color:white"],
+[style*="color:#fff"],
+[style*="color:#ffffff"],
+[style*="color: rgb(255, 255, 255)"],
+[style*="color:rgb(255,255,255)"] {
+  color: #111827 !important; /* gray.900 */
+}
+
+/* Fix DataTable component specific styling - multiple selectors */
+[data-part="root"][data-scope="data-table"],
+[data-scope="data-table"],
+[data-part="table"],
+[class*="data-table"],
+[class*="DataTable"] {
+  color: #111827 !important;
+}
+
+[data-part="root"][data-scope="data-table"] *,
+[data-scope="data-table"] *,
+[data-part="table"] *,
+[class*="data-table"] *,
+[class*="DataTable"] * {
+  color: inherit;
+}
+
+/* Ensure table headers are always visible in DataTable */
+[data-part="root"][data-scope="data-table"] th,
+[data-scope="data-table"] th,
+[data-part="table"] th,
+[class*="data-table"] th,
+[class*="DataTable"] th,
+[data-part="root"][data-scope="data-table"] [role="columnheader"],
+[data-scope="data-table"] [role="columnheader"] {
+  color: #374151 !important; /* gray.700 */
+  font-weight: 600 !important;
+}
+
+/* Ensure table cells are always visible in DataTable */
+[data-part="root"][data-scope="data-table"] td,
+[data-scope="data-table"] td,
+[data-part="table"] td,
+[class*="data-table"] td,
+[class*="DataTable"] td,
+[data-part="root"][data-scope="data-table"] [role="cell"],
+[data-scope="data-table"] [role="cell"] {
+  color: #1F2937 !important; /* gray.800 */
+}
+
+/* Global override for any element with white text color */
+* {
+  color: inherit;
+}
+
+/* Force dark text on any element that might have white text */
+div[style*="color"],
+span[style*="color"],
+p[style*="color"],
+td[style*="color"],
+th[style*="color"] {
+  color: #1F2937 !important; /* gray.800 - default to dark */
+}
+
+/* But allow specific overrides for headers */
+th[style*="color"],
+[role="columnheader"][style*="color"] {
+  color: #374151 !important; /* gray.700 */
+}
+
+/* Sidebar text colors - ensure black text, white on active */
+/* Target all navigation item labels */
+[data-part="navigation-item-label"],
+[data-part="sub-navigation-item"],
+[data-scope="portal-navigation-sidebar"] [data-part="navigation-item-label"],
+[data-scope="portal-navigation-sidebar"] [data-part="sub-navigation-item"],
+[data-scope="portal-navigation-sidebar"] button,
+[data-scope="portal-navigation-sidebar"] span {
+  color: #111827 !important; /* black/gray.900 */
+}
+
+/* Active sidebar item - white text on orange background */
+[data-state="active"] [data-part="navigation-item-label"],
+[data-state="active"] [data-part="navigation-item-content"] *,
+[data-state="active"] button,
+[data-state="active"] span {
+  color: white !important;
+}
+
+/* Help Centre item text */
+[data-part="help-centre"],
+[data-part="help-centre"] * {
+  color: #111827 !important; /* black */
+}
+
+/* Ensure all sidebar text is visible - comprehensive selectors */
+[data-scope="portal-navigation-sidebar"] {
+  color: #111827 !important;
+}
+
+[data-scope="portal-navigation-sidebar"] *:not([data-state="active"] *) {
+  color: #111827 !important;
+}
+
+/* Logo text should be visible */
+[data-part="logo"] * {
+  color: inherit;
+}
+
+/* Header text colors - ensure all text is black */
+.portal-header,
+.portal-header *,
+.portal-header [data-part] {
+  color: #111827 !important; /* black */
+}
+
+/* ServicesMenu and ProfileMenu text should be black */
+[data-scope="services-menu"] *,
+[data-scope="profile-menu"] * {
+  color: #111827 !important;
+}
+
+/* Dashboard text colors - ensure all text is visible */
+.dashboard-content,
+.dashboard-content * {
+  color: inherit;
+}
+
+/* Ensure card text is always dark */
+[data-part="card"] *,
+.card * {
+  color: inherit;
+}
+
+/* Force dark text on Typography components in cards */
+.card [data-part="typography"],
+.card .chakra-text {
+  color: #111827 !important;
+}
